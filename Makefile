@@ -9,7 +9,7 @@ main: main.cpp $(SRC) $(HDR)
 
 # "make test_buffer" builds and runs tests/test_buffer.cpp
 test_%: tests/test_%.cpp $(SRC) $(HDR)
-	@$(CXX) $(FLAGS) $(EXTRA) -DMNIST_DOUBLE $< $(SRC) -o run_test
+	@$(CXX) $(FLAGS) $(EXTRA) $< $(SRC) -o run_test
 	@./run_test
 
 # "make test" runs every test
