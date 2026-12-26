@@ -1,6 +1,4 @@
 main
-run_test
-*.dSYM/
 data/
 build/
 .DS_Store
