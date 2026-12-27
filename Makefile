@@ -3,3 +3,8 @@ main: main.cpp */*.cpp */*.hpp
 
 run: main
 	./main
+
+clean:
+	rm -f main
+
+.PHONY: run clean
