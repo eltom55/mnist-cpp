@@ -79,12 +79,40 @@ Matrix dot(const Matrix& a, const Matrix& b)
 
     int rows = a.getRows();
     int cols = b.getCols();
-    int sum = 0;
+    double sum = 0.0;
 
     Matrix result(rows,cols);
 
+    for(int i = 0; i < result.getRows(); i++)
+    {
+        for(int j = 0; j <result.getCols(); j++)
+        {
+            for(int k = 0; k < a.getCols(); k++ )
+            {
+                sum += a.at(i,k) * b.at(k,j);
+            }
+            result.at(i,j) = sum;
+            sum = 0;
+        }
+    }
 
+    return result;
 
+}
 
+Matrix transpose(const Matrix& m)
+{
+    int new_row = m.getCols();
+    int new_col = m.getRows();
 
+    Matrix trans_matrix(new_row, new_col);
+
+    for(int i = 0; i < new_row; i++)
+    {
+        for(int j = 0; j < new_col; j++)
+        {
+            trans_matrix.at(i, j) = m.at(j, i);
+        }
+    }
+    return trans_matrix;
 }
